@@ -1,44 +1,56 @@
 # Active Directory & Windows Server Home Lab
 
-A reproducible, isolated Windows enterprise IT support lab for practicing domain administration, identity management, workstation onboarding, DNS/DHCP and least-privilege file access.
+An isolated enterprise IT lab designed around centralized identity, workstation onboarding, network services and least-privilege access. The environment represents a small organization with four departments and is implemented through PowerShell provisioning scripts, a synthetic identity dataset and a documented verification plan.
 
-**Implementation status:** Configuration and build instructions prepared; actual VM deployment and client-side verification are pending. Update this statement only after completing the tests and recording evidence.
+**Status:** Configuration package and offline design checks complete. Windows VM deployment and end-to-end verification pending.
 
-![Planned lab architecture](docs/architecture.png)
+![Lab architecture](docs/architecture.png)
 
-## Environment design
+## Technical scope
 
-| System | Role | IPv4 | Suggested RAM |
-|---|---|---|---:|
-| DC01 | Windows Server 2025, AD DS, DNS, DHCP, SMB | 10.77.10.10/24 | 4 GB |
-| CLIENT01 | Windows 11 Pro/Enterprise domain client | DHCP | 4 GB |
-| CLIENT02 | Windows 11 Pro/Enterprise domain client | DHCP | 4 GB |
+| Component | Design |
+|---|---|
+| Domain | corp.example.test (CORP) |
+| Server | DC01, Windows Server, AD DS / DNS / DHCP / SMB |
+| Endpoints | Two Windows 11 Pro or Enterprise clients |
+| Identities | 20 synthetic users, five per department |
+| Access management | Four security groups, departmental SMB shares and NTFS permissions |
+| Group Policy | Workstation inactivity lock; domain password and lockout policy |
+| Networking | Isolated 10.77.10.0/24 virtual network; DHCP .100–.199 |
 
-- Forest/domain: `corp.example.test`; NetBIOS: `CORP`.
-- Internal virtual network: `CORP-LAB`; DHCP pool: 10.77.10.100–199.
-- Four departments, each with five fictional users and a security group (20 total).
-- Department-specific SMB/NTFS permissions, machine inactivity lock GPO, domain password and lockout policy.
-- No default gateway or Internet access during lab operation; DHCP is isolated from physical networks.
-- DC and file server roles are combined strictly for a small lab, not a recommended production design.
+## Implementation design
 
-## Build and verification
+- **Identity and access:** Organizational units separate IT, HR, Finance and Management. Each department has its own global security group, with share and NTFS permissions scoped to its members.
+- **Workstation management:** A dedicated OU holds domain-joined clients. A workstation GPO specifies a five-minute inactivity lock. Password and lockout settings are enforced at the domain level.
+- **Network services:** The domain controller also provides AD-integrated DNS and a DHCP scope. The virtual network has no default gateway; it is not bridged to the physical network.
+- **Automation:** Modular PowerShell scripts cover forest installation, domain provisioning, client joining, server verification and evidence export. Secrets are entered interactively rather than stored in the repository.
+- **Support operations:** Ten simulated help desk scenarios cover account recovery, incorrect DNS, access permissions and client connectivity. These are exercises awaiting execution, not historical support tickets.
 
-1. Follow [setup instructions](docs/setup.md).
-2. Use [help desk scenarios](docs/help-desk-scenarios.md) for practice.
-3. Complete the [verification record](docs/verification.md) with actual observed results.
-4. Store sanitized screenshots in [evidence](evidence/README.md).
+Combining AD DS, DHCP and SMB on one machine reduces lab resources; a production deployment would separate roles, incorporate redundant domain controllers and have a managed backup strategy.
 
-## Repository map
+## Validation
 
-- `scripts/` — PowerShell setup and verification.
-- `data/employees.csv` — fictional user dataset.
-- `docs/` — build, architecture and troubleshooting.
-- `evidence/` — capture your own evidence; none has been fabricated.
+Six executable offline design checks passed, covering the synthetic identity dataset, addressing plan, domain consistency, isolation preflight, password/access design, and presence of service configuration commands.
+
+- [Offline test output](evidence/design-checks.txt)
+- [Native deployment and client-side validation matrix](docs/verification.md)
+- [Help desk scenario library](docs/help-desk-scenarios.md)
+
+The offline checks inspect files and configuration intent; they do not execute PowerShell or demonstrate a live domain. Runtime results and screenshots will be added following deployment.
+
+## Reproducing the environment
+
+- [Lab setup and deployment](docs/setup.md)
+- [Provisioning and validation PowerShell](scripts/)
+- [Synthetic employee dataset](data/employees.csv)
+- [Offline test suite](tests/check_design.py)
+
+Offline checks require Python 3: `python tests/check_design.py`.
+
+On the isolated DC01, `scripts/05-Collect-Evidence.ps1` produces actual server-side evidence after provisioning. Client login, permissions, DNS and GPO checks are documented separately.
 
 ## References
 
-- [Microsoft: Deploy AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
-- [Microsoft: DHCP server quickstart](https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server)
-- [Microsoft: Set-GPRegistryValue](https://learn.microsoft.com/en-us/powershell/module/grouppolicy/set-gpregistryvalue)
-- [Microsoft: Windows Server evaluation](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2025)
-- [Microsoft: Windows 11 Enterprise evaluation](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise)
+- [Microsoft Learn — Deploy AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
+- [Microsoft Learn — DHCP server configuration](https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server)
+- [Microsoft Learn — Group Policy registry value configuration](https://learn.microsoft.com/en-us/powershell/module/grouppolicy/set-gpregistryvalue)

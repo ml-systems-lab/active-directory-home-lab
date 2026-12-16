@@ -1,0 +1,12 @@
+Offline design checks (Python; no Windows/PowerShell runtime)
+test_addressing_plan (__main__.LabDesign.test_addressing_plan) ... ok
+test_domain_names_and_client_scope (__main__.LabDesign.test_domain_names_and_client_scope) ... ok
+test_isolation_preflight_present (__main__.LabDesign.test_isolation_preflight_present) ... ok
+test_password_and_permission_design_present (__main__.LabDesign.test_password_and_permission_design_present) ... ok
+test_service_and_check_commands_present (__main__.LabDesign.test_service_and_check_commands_present) ... ok
+test_synthetic_identities (__main__.LabDesign.test_synthetic_identities) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

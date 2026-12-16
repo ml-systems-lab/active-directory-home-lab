@@ -54,4 +54,4 @@ Use CLIENT02 on the second VM. The script joins the workstation OU and restarts.
 
 On DC01 run ` .\scripts\04-Verify-Server.ps1 ` and record output. Verify user sign-in, leases, group policy and permissions on the clients using verification.md; the server check alone is not sufficient. Capture actual screenshots without passwords, personal details or real infrastructure. Practice at least three help desk scenarios and record your own root causes and resolutions.
 
-If only one client is available, complete the one-client tests and state this limitation. Do not claim two workstations or a passing test until verified. When done, shut down the isolated lab or keep it segmented. Do not reconnect a DC running DHCP to a physical network.
+If only one client is available, complete the one-client tests and state this limitation. Record the actual workstation count and observed test outcomes. When done, shut down the isolated lab or keep it segmented. Do not reconnect a DC running DHCP to a physical network.

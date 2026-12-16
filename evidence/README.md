@@ -1,11 +1,5 @@
-# Evidence to collect
+# Validation artifacts
 
-No deployment screenshots or test outputs are included. Add your actual, sanitized evidence:
-- AD Users and Computers showing four departmental OUs and workstations
-- PowerShell validation output
-- DHCP console leases and scope
-- Group Policy Management and client gpresult
-- Successful department access and denied cross-department access
-- One or more completed troubleshooting records
+- [Offline design check results](design-checks.txt)
 
-Do not upload passwords, evaluation keys, personal information, real-world domain details, or VM disks.
+The included output is generated from static checks, not a running Windows domain. Native server-side CSVs and GPO evidence can be collected using the evidence export script after deployment. Screenshots and client-side validation results are not yet included.
