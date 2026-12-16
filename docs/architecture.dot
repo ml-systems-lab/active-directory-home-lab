@@ -1,0 +1,14 @@
+digraph Lab {
+graph [bgcolor="white", pad=0.3, rankdir=TB, label="Active Directory • planned isolated lab", labelloc=t, fontsize=20,fontname="Arial"];
+node [shape=box, style="rounded,filled", fillcolor="#eef5ff",color="#3564a2", fontname="Arial",fontsize=12,margin="0.17,0.12"];
+edge [color="#65778b",fontname="Arial",fontsize=10];
+dc [label="DC01 | 10.77.10.10/24\nWindows Server 2025\nAD DS • DNS • DHCP • SMB"];
+switch [label="CORP-LAB — internal virtual switch\n10.77.10.0/24 | no gateway",fillcolor="#e8f2e9",color="#497e50"];
+dc -> switch [dir=none];
+c1 [label="CLIENT01\nWindows 11 • DHCP"];
+c2 [label="CLIENT02\nWindows 11 • DHCP"];
+switch -> {c1 c2} [dir=none];
+ou [label="corp.example.test\nLab OU\nIT • HR • Finance • Management\n5 fictional staff per department\nWorkstations OU + lock GPO",fillcolor="#f4f0e6",color="#a58543"];
+dc -> ou [style=dashed,label="logical structure"];
+{rank=same;switch;ou}
+}
